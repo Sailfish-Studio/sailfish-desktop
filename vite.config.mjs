@@ -28,9 +28,17 @@ export default defineConfig({
         extensions: ['.ts', '.tsx', '.js', '.jsx', '.json'],
         // @why Vite/Rolldown 不认 webpack 的 `$` 精确匹配语法，必须用正则；
         // 子路径 @sailfish/editor/src/... 不走 alias，直接解析 node_modules 源码。
+        // @why 下列 alias 与 editor 的 Vite 配置保持一致：desktop 直接打包 editor 源码，
+        // 需要同样的 polyfill 替换（events/react-virtualized/ify-loader），否则 Rolldown
+        // 会在 Class extends 和 flow 类型导入处报错。
         alias: [
             {find: /^@sailfish\/editor$/, replacement: path.resolve(__dirname, 'node_modules/@sailfish/editor/src/index.js')},
-            {find: /^@sailfish\/fonts$/, replacement: path.resolve(__dirname, 'node_modules/@sailfish/editor/src/lib/tw-scratch-render-fonts')}
+            {find: /^@sailfish\/fonts$/, replacement: path.resolve(__dirname, 'node_modules/@sailfish/editor/src/lib/tw-scratch-render-fonts')},
+            {find: 'text-encoding', replacement: path.resolve(__dirname, 'node_modules/@sailfish/editor/src/lib/tw-text-encoder')},
+            {find: '!ify-loader!linebreak', replacement: 'linebreak'},
+            {find: '!ify-loader!grapheme-breaker', replacement: 'grapheme-breaker'},
+            {find: /^events$/, replacement: path.resolve(__dirname, 'node_modules/events/events.js')},
+            {find: 'react-virtualized', replacement: path.resolve(__dirname, 'node_modules/react-virtualized/dist/commonjs/index.js')}
         ]
     },
     build: {
