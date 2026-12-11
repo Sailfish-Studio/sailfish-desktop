@@ -26,10 +26,12 @@ export default defineConfig({
     define: {'process.env.ROOT': '""'},
     resolve: {
         extensions: ['.ts', '.tsx', '.js', '.jsx', '.json'],
-        alias: {
-            '@sailfish/editor$': path.resolve(__dirname, 'node_modules/@sailfish/editor/src/index.js'),
-            '@sailfish/fonts$': path.resolve(__dirname, 'node_modules/@sailfish/editor/src/lib/tw-scratch-render-fonts')
-        }
+        // @why Vite/Rolldown 不认 webpack 的 `$` 精确匹配语法，必须用正则；
+        // 子路径 @sailfish/editor/src/... 不走 alias，直接解析 node_modules 源码。
+        alias: [
+            {find: /^@sailfish\/editor$/, replacement: path.resolve(__dirname, 'node_modules/@sailfish/editor/src/index.js')},
+            {find: /^@sailfish\/fonts$/, replacement: path.resolve(__dirname, 'node_modules/@sailfish/editor/src/lib/tw-scratch-render-fonts')}
+        ]
     },
     build: {
         outDir,
