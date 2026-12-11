@@ -1,0 +1,44 @@
+import {defineConfig} from 'vite';
+import {webpackInlineLoaderCompat} from './vite-plugins/webpack-loader-compat.mjs';
+import {cssModulesCompat} from './vite-plugins/css-modules-compat.mjs';
+import {cjsNamedExports} from './vite-plugins/cjs-named-exports.mjs';
+import {jsonImport} from './vite-plugins/json-import.mjs';
+import {umdDefaultExport} from './vite-plugins/umd-default-export.mjs';
+import {syncRequire} from './vite-plugins/sync-require.mjs';
+import path from 'node:path';
+
+// @why desktop 的 renderer 是给 Electron 加载的浏览器 bundle，入口由 build 脚本
+// 通过 BUILD_TARGET 指定（gui / addons），复用 editor 已验证的整套兼容插件。
+const target = process.env.BUILD_TARGET || 'gui';
+const entry = target === 'addons'
+    ? 'src-renderer-webpack/editor/addons/index.jsx'
+    : 'src-renderer-webpack/editor/gui/index.jsx';
+const outDir = target === 'addons'
+    ? 'dist-renderer-webpack/editor/addons'
+    : 'dist-renderer-webpack/editor/gui';
+
+export default defineConfig({
+    esbuild: {jsx: 'transform'},
+    plugins: [
+        webpackInlineLoaderCompat(), cssModulesCompat(), cjsNamedExports(),
+        jsonImport(), umdDefaultExport(), syncRequire()
+    ],
+    define: {'process.env.ROOT': '""'},
+    resolve: {
+        extensions: ['.ts', '.tsx', '.js', '.jsx', '.json'],
+        alias: {
+            '@sailfish/editor$': path.resolve(__dirname, 'node_modules/@sailfish/editor/src/index.js'),
+            '@sailfish/fonts$': path.resolve(__dirname, 'node_modules/@sailfish/editor/src/lib/tw-scratch-render-fonts')
+        }
+    },
+    build: {
+        outDir,
+        emptyOutDir: true,
+        lib: {
+            entry,
+            formats: ['iife'],
+            name: `Desktop${target}`,
+            fileName: () => 'index.js'
+        }
+    }
+});
