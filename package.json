@@ -27,8 +27,8 @@
     "@electron/fuses": "^2.1.2",
     "@sailfish/blocks": "github:Sailfish-Studio/sailfish-blocks#master",
     "@sailfish/docs": "github:Sailfish-Studio/sailfish-docs#master",
-    "@sailfish/editor": "github:Sailfish-Studio/sailfish-editor#master",
     "@sailfish/extensions": "github:Sailfish-Studio/sailfish-extensions#master",
+    "@sailfish/gui": "github:Sailfish-Studio/sailfish-gui#master",
     "adm-zip": "^0.5.16",
     "autoprefixer": "^9.8.8",
     "babel-loader": "^8.4.1",
@@ -49,9 +49,9 @@
     "redux": "^4.2.1",
     "style-loader": "^0.23.0",
     "url-loader": "^4.1.1",
+    "vite": "^8.4.2",
     "webpack": "4.47.0",
-    "webpack-cli": "^4.10.0",
-    "vite": "^8.4.2"
+    "webpack-cli": "^4.10.0"
   },
   "overrides": {
     "webpack@4.47.0": {
